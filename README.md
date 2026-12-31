@@ -8,6 +8,10 @@ Trilha progressiva do zero em desenvolvimento até a atuação como **Software A
 - **Duração estimada:** 96 semanas (aproximadamente 22 meses).
 - **Ponto de partida:** fundamentos de programação e engenharia de software, aproveitando experiência prévia em Cloud e Data Architecture.
 
+## Aplicação web
+
+Acesse a pasta [`app/`](app/README.md) para executar a plataforma visual com dashboard, trilha interativa, avaliações, histórico de estudos, autenticação e persistência no Supabase/PostgreSQL. Consulte o [guia de instalação](app/README.md) para configurar o banco e publicar o site.
+
 ## Comece aqui
 1. Leia o [ROADMAP.md](ROADMAP.md) para conhecer os 12 módulos, carga horária e projetos.
 2. Use [PROGRESS.md](PROGRESS.md) para registrar horas e entregáveis semanais.
