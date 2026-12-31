@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Mapa do Arquiteto de Software — do zero ao especialista.">
+  <title>Mapa do Arquiteto | Plataforma de Aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand-mark">M<span>◆</span></div><p class="eyebrow">SUA JORNADA PROFISSIONAL</p>
+    <h1>Mapa do<br><em>Arquiteto</em></h1>
+    <p class="muted">Do zero ao especialista. Aprenda construindo, acompanhe sua evolução e transforme conhecimento em portfólio.</p>
+    <div class="auth-tabs"><button class="tab active" data-mode="login">Entrar</button><button class="tab" data-mode="signup">Criar conta</button></div>
+    <form id="auth-form"><label>E-mail<input id="email" type="email" required placeholder="voce@email.com"></label><label>Senha<input id="password" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres"></label><button class="btn primary full" type="submit" id="auth-submit">Entrar na plataforma</button></form>
+    <p id="auth-message" class="form-message"></p><p class="tiny muted">Seus dados de estudo ficam associados à sua conta.</p>
+  </div>
+</div>
+<div id="app-shell" class="app-shell hidden">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark small">M<span>◆</span></span><span>MAPA DO<br><b>ARQUITETO</b></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-link active" data-view="dashboard"><span>▦</span> Visão geral</button>
+    <button class="nav-link" data-view="roadmap"><span>⌘</span> Trilha de formação</button>
+    <button class="nav-link" data-view="assessments"><span>✓</span> Avaliações</button>
+    <button class="nav-link" data-view="history"><span>◷</span> Histórico de estudos</button>
+    <div class="sidebar-bottom"><div class="side-label">SUA JORNADA</div><div class="mini-progress"><div class="mini-progress-top"><span>Progresso geral</span><b id="side-percent">0%</b></div><div class="progress-track"><i id="side-bar"></i></div><small>Meta: 960 horas</small></div><button id="logout" class="nav-link logout"><span>↪</span> Sair da conta</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="today-label">SUA CENTRAL DE APRENDIZADO</p><h2 id="page-title">Visão geral</h2></div><div class="top-user"><div class="avatar" id="avatar">A</div><div><b id="user-email">Estudante</b><small>Arquiteto em formação</small></div></div></header>
+    <section id="view-dashboard" class="view">
+      <div class="welcome-banner"><div><p class="eyebrow">960 HORAS • 12 MÓDULOS • 96 SEMANAS</p><h1>Construa seu próximo<br><em>nível de arquitetura.</em></h1><p>Consistência hoje. Arquitetura de alto impacto amanhã.</p><button class="btn light" data-goto="roadmap">Explorar minha trilha <span>→</span></button></div><div class="banner-orbit"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">SA</div><span class="orbit-tag tag-one">CLOUD</span><span class="orbit-tag tag-two">DATA</span><span class="orbit-tag tag-three">AI</span></div></div>
+      <div class="section-heading"><div><p class="eyebrow">SEU DESEMPENHO</p><h3>Visão da jornada</h3></div><span class="live-pill"><i></i> Dados sincronizados</span></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-icon purple">◉</div><p>Progresso total</p><div class="stat-value" id="stat-percent">0%</div><small>da trilha concluída</small></article><article class="stat-card"><div class="stat-icon blue">◷</div><p>Horas estudadas</p><div class="stat-value" id="stat-hours">0h</div><small>de 960 horas planejadas</small></article><article class="stat-card"><div class="stat-icon orange">▤</div><p>Módulos concluídos</p><div class="stat-value" id="stat-modules">0 <small>/ 12</small></div><small>uma etapa de cada vez</small></article><article class="stat-card"><div class="stat-icon green">✓</div><p>Média das avaliações</p><div class="stat-value" id="stat-score">—</div><small id="stat-tests">Nenhum teste realizado</small></article></div>
+      <div class="content-grid"><section class="panel"><div class="panel-head"><div><p class="eyebrow">PRÓXIMO PASSO</p><h3>Continue de onde parou</h3></div><span class="pill">Módulo 01</span></div><div id="continue-card" class="continue-card"></div></section><section class="panel"><div class="panel-head"><div><p class="eyebrow">RITMO DE ESTUDO</p><h3>Meta semanal</h3></div><span class="pill">10h / semana</span></div><div class="weekly-number"><strong id="week-hours">0h</strong><span>de 10 horas</span></div><div class="progress-track large"><i id="week-bar"></i></div><p class="muted small">Registre suas sessões para acompanhar a consistência.</p><button class="btn secondary" data-goto="history">+ Registrar estudo</button></section></div>
+      <section class="panel module-overview"><div class="panel-head"><div><p class="eyebrow">MAPA DE APRENDIZAGEM</p><h3>Seus módulos</h3></div><button class="text-btn" data-goto="roadmap">Ver trilha completa →</button></div><div id="dashboard-modules" class="module-grid"></div></section>
+    </section>
+    <section id="view-roadmap" class="view hidden"><div class="intro-row"><div><p class="eyebrow">DO FUNDAMENTO À ESTRATÉGIA</p><h2>Trilha de formação</h2><p class="muted">12 módulos progressivos. Cada etapa combina teoria, prática e entregáveis para o seu portfólio.</p></div><div class="roadmap-total"><strong id="roadmap-percent">0%</strong><small>concluído</small></div></div><div id="roadmap-list" class="roadmap-list"></div></section>
+    <section id="view-module" class="view hidden"><button class="back-btn" data-goto="roadmap">← Voltar à trilha</button><div id="module-detail"></div></section>
+    <section id="view-assessments" class="view hidden"><div class="intro-row"><div><p class="eyebrow">VERIFIQUE SEU APRENDIZADO</p><h2>Avaliações</h2><p class="muted">Faça testes, acompanhe suas notas e identifique pontos para revisar.</p></div></div><div class="assessment-layout"><div class="panel"><p class="eyebrow">TESTE DISPONÍVEL</p><h3>Lógica de programação e Python</h3><p class="muted">Módulo 01 · Aula 01 · 5 questões · Nota de 0 a 100</p><div class="assessment-meta"><span>◷ 10 minutos</span><span>✓ Correção automática</span></div><button class="btn primary" id="start-quiz">Iniciar avaliação →</button></div><div class="panel"><p class="eyebrow">SEU DESEMPENHO</p><h3>Últimas tentativas</h3><div id="recent-attempts" class="attempt-list"><p class="muted">Nenhuma avaliação realizada.</p></div></div></div><div id="quiz-panel" class="panel hidden"></div></section>
+    <section id="view-history" class="view hidden"><div class="intro-row"><div><p class="eyebrow">DISCIPLINA GERA RESULTADO</p><h2>Histórico de estudos</h2><p class="muted">Registre o tempo dedicado e mantenha sua evolução atualizada.</p></div></div><div class="history-layout"><form id="study-form" class="panel study-form"><p class="eyebrow">NOVA SESSÃO</p><h3>Registrar estudo</h3><label>Módulo<select id="study-module"></select></label><label>Data<input id="study-date" type="date" required></label><label>Tempo estudado (horas)<input id="study-hours" type="number" min=".25" max="12" step=".25" placeholder="Ex.: 2" required></label><label>O que você estudou?<textarea id="study-notes" rows="3" placeholder="Conceitos, exercícios, entregáveis..."></textarea></label><button class="btn primary full" type="submit">Salvar sessão</button><p id="study-message" class="form-message"></p></form><div class="panel"><div class="panel-head"><div><p class="eyebrow">ATIVIDADE</p><h3>Sessões registradas</h3></div></div><div id="study-history" class="history-list"><p class="muted">Nenhuma sessão registrada.</p></div></div></div></section>
+    <footer>MAPA DO ARQUITETO <span>•</span> Aprender construindo. Evoluir continuamente.</footer>
+  </main>
+</div>
+</body></html>
