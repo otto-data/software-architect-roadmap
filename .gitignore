@@ -1,0 +1,6 @@
+# Local Supabase configuration (contains project URL/key)
+app/config.js
+# Local development
+.DS_Store
+.env
+.env.*
